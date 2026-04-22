@@ -1,0 +1,4 @@
+#Tue Apr 21 18:48:34 PDT 2026
+base.0=D\:\\Android Studio\\kiro\\android\\app\\build\\intermediates\\dex\\debugAndroidTest\\mergeProjectDexDebugAndroidTest\\0\\classes.dex
+path.0=0/classes.dex
+renamed.0=classes.dex
