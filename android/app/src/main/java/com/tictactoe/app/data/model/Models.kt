@@ -13,8 +13,8 @@ data class User(
 )
 
 data class AuthTokens(
-    val access: String,
-    val refresh: String
+    val access: String = "",
+    val refresh: String = ""
 )
 
 data class Room(
@@ -36,6 +36,17 @@ data class GameState(
     val winner: String? = null,
     val host: String = "",
     val guest: String? = null
+)
+
+data class GameHistory(
+    val id: Int = 0,
+    val room: Int = 0,
+    val room_name: String = "",
+    val status: String = "",
+    val winner: User? = null,
+    val host_username: String = "",
+    val guest_username: String? = null,
+    val updated_at: String = ""
 )
 
 data class Move(

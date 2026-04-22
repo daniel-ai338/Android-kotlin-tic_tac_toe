@@ -13,6 +13,14 @@ class RoomListView(generics.ListAPIView):
         return Room.objects.filter(status=Room.STATUS_WAITING).exclude(host=self.request.user).order_by('-created_at')
 
 
+class RoomPlayingListView(generics.ListAPIView):
+    serializer_class = RoomSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        return Room.objects.filter(status=Room.STATUS_PLAYING).order_by('-created_at')
+
+
 class RoomCreateView(generics.CreateAPIView):
     serializer_class = RoomCreateSerializer
     permission_classes = [permissions.IsAuthenticated]

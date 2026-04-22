@@ -24,6 +24,9 @@ interface ApiService {
     @GET("api/rooms/")
     suspend fun getRooms(): Response<List<Room>>
 
+    @GET("api/rooms/playing/")
+    suspend fun getPlayingRooms(): Response<List<Room>>
+
     @POST("api/rooms/create/")
     suspend fun createRoom(@Body body: Map<String, String>): Response<Room>
 
@@ -34,5 +37,5 @@ interface ApiService {
     suspend fun getRoom(@Path("id") roomId: Int): Response<Room>
 
     @GET("api/games/history/")
-    suspend fun getGameHistory(): Response<List<GameState>>
+    suspend fun getGameHistory(): Response<List<GameHistory>>
 }
